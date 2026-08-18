@@ -15,12 +15,12 @@
   <main>
     <!-- HERO: name is now the dominant visual statement. The terminal is a
          supporting detail underneath it, not the whole show. -->
-    <section class="hero reveal">
+    <section class="hero">
       <p class="status-pill"><span class="status-dot"></span> Open to opportunities</p>
       <h1 class="hero__name">Yemi<br>Showunmi</h1>
-      <p class="hero__tagline">Aspiring Linux sysadmin, full-time tinkerer.</p>
+      <p class="hero__tagline">Software developer, Linux systems admin, full-time tinkerer.</p>
 
-      <div class="terminal" role="img" aria-label="Terminal showing: whoami returns Yemi Showunmi, status returns Aspiring Linux sysadmin, full-time tinkerer">
+      <div class="terminal" role="img" aria-label="Terminal showing: whoami returns Yemi Showunmi, status returns Software developer, Linux systems admin, full-time tinkerer">
         <div class="terminal__bar">
           <span class="dot dot--red"></span>
           <span class="dot dot--yellow"></span>
@@ -28,10 +28,10 @@
           <span class="terminal__title">yemi@portfolio:~</span>
         </div>
         <div class="terminal__body">
-          <p class="line line--cmd1"><span class="prompt">$</span> whoami</p>
-          <p class="line line--out1">Yemi Showunmi</p>
-          <p class="line line--cmd2"><span class="prompt">$</span> status --current</p>
-          <p class="line line--out2">Aspiring Linux sysadmin, full-time tinkerer<span class="cursor">_</span></p>
+          <p class="line"><span class="prompt">$</span> <span class="typed" id="type-cmd1"></span></p>
+          <p class="line line--out" id="type-out1"></p>
+          <p class="line"><span class="prompt">$</span> <span class="typed" id="type-cmd2"></span></p>
+          <p class="line line--out" id="type-out2"><span id="type-out2-text"></span><span class="cursor" id="type-cursor" hidden>_</span></p>
         </div>
       </div>
     </section>
@@ -40,7 +40,7 @@
     <section class="about reveal">
       <span class="ghost-number">01</span>
       <h2 class="section-heading">About</h2>
-      <p class="about__text">CLI-first developer. Building <span class="accent-word">beaconAmber</span> and heading toward a career in Linux systems administration.</p>
+      <p class="about__text">I write software — including <span class="accent-word">beaconAmber</span> — and administer Linux systems with equal enthusiasm.</p>
     </section>
 
     <!-- SKILLS -->
@@ -49,36 +49,30 @@
       <div class="skills__block">
         <h2 class="section-heading">Skills</h2>
         <div class="skills__group">
-          <span class="skills__label">Distros</span>
-          <div class="pill-row">
-            <span class="pill pill--accent">Kali Linux <em>&middot; daily driver, 3 yrs</em></span>
-            <span class="pill">Linux Mint</span>
-          </div>
-        </div>
-        <div class="skills__group">
-          <span class="skills__label">Tools</span>
-          <div class="pill-row">
-            <span class="pill">SSH</span>
-            <span class="pill">tmux</span>
-            <span class="pill">Git</span>
-            <span class="pill">Docker</span>
-            <span class="pill">pip</span>
-          </div>
-        </div>
-        <div class="skills__group">
           <span class="skills__label">Languages</span>
           <div class="pill-row">
-            <span class="pill">Python</span>
+            <span class="pill" tabindex="0" data-tooltip="Primary language for scripting and backend development.">Python</span>
+            <span class="pill" tabindex="0" data-tooltip="Building interactive frontends and browser-side logic.">JavaScript</span>
           </div>
         </div>
-      </div>
-
-      <div class="skills__block">
-        <h3 class="section-subheading">Highlights</h3>
-        <ul class="skills__history">
-          <li>Set up, maintain, and monitor a Linux server for a friend's live app</li>
-          <li>Helped a Windows-only friend get set up and comfortable on Linux Mint</li>
-        </ul>
+        <div class="skills__group">
+          <span class="skills__label">Frameworks &amp; Tools</span>
+          <div class="pill-row">
+            <span class="pill" tabindex="0" data-tooltip="Building fast, async Python APIs and backend services.">FastAPI</span>
+            <span class="pill" tabindex="0" data-tooltip="Building interactive user interfaces for web apps.">React</span>
+            <span class="pill" tabindex="0" data-tooltip="Version control for tracking and managing code changes.">Git</span>
+            <span class="pill" tabindex="0" data-tooltip="Containerizing and deploying applications consistently.">Docker</span>
+            <span class="pill" tabindex="0" data-tooltip="Installing and managing Python packages.">pip</span>
+          </div>
+        </div>
+        <div class="skills__group">
+          <span class="skills__label">Systems</span>
+          <div class="pill-row">
+            <span class="pill pill--accent" tabindex="0" data-tooltip="Linux — daily driver, 3+ years. Configured, maintain, and monitor a production Linux server for a live application. Onboarded new users from Windows to Linux Mint, providing setup and ongoing support.">Linux Management</span>
+            <span class="pill" tabindex="0" data-tooltip="Remote access and management of servers.">SSH</span>
+            <span class="pill" tabindex="0" data-tooltip="Terminal multiplexing for persistent, organized sessions.">tmux</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -90,6 +84,11 @@
   </main>
 
   <footer class="footer reveal">
+    <div class="footer__links">
+      <a href="mailto:oluwayemishowunmi@gmail.com">oluwayemishowunmi@gmail.com</a>
+      <span class="footer__divider">&middot;</span>
+      <a href="https://github.com/yemi-sh" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
     <p>&copy; 2026 Yemi Showunmi</p>
   </footer>
 

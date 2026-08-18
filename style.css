@@ -189,8 +189,7 @@ main {
   margin-right: 0.5em;
 }
 
-.line--out1,
-.line--out2 {
+.line--out {
   color: var(--text);
   margin-bottom: 1.1rem;
 }
@@ -201,56 +200,11 @@ main {
   animation: blink 1s step-end infinite;
 }
 
-.line--cmd1,
-.line--out1,
-.line--cmd2,
-.line--out2 {
-  overflow: hidden;
-  width: 0;
-  animation: reveal 0s steps(1, end) forwards;
-}
-
-.line--cmd1 {
-  width: max-content;
-  animation: type 0.5s steps(20, end) forwards;
-}
-.line--out1 {
-  width: max-content;
-  animation: type 0.4s steps(16, end) forwards;
-  animation-delay: 0.6s;
-  opacity: 0;
-  animation-fill-mode: forwards;
-}
-.line--cmd2 {
-  width: max-content;
-  animation: type 0.7s steps(24, end) forwards;
-  animation-delay: 1.1s;
-  opacity: 0;
-  animation-fill-mode: forwards;
-}
-.line--out2 {
-  width: max-content;
-  animation: type 1s steps(44, end) forwards;
-  animation-delay: 1.9s;
-  opacity: 0;
-  animation-fill-mode: forwards;
-}
-
-@keyframes type {
-  from { width: 0; opacity: 1; }
-  to { width: max-content; opacity: 1; }
-}
-
 @keyframes blink {
   50% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .line--cmd1, .line--out1, .line--cmd2, .line--out2 {
-    animation: none;
-    width: max-content;
-    opacity: 1;
-  }
   .cursor {
     animation: none;
   }
@@ -289,16 +243,6 @@ main {
   letter-spacing: 0.06em;
   color: var(--accent);
   margin: 0 0 1.3rem;
-}
-
-.section-subheading {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  margin: 0 0 1rem;
 }
 
 /* ---------------------------------------------------
@@ -351,12 +295,14 @@ main {
 }
 
 .pill {
+  position: relative;
   font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 500;
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.5rem 1.05rem;
+  cursor: default;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -372,22 +318,45 @@ main {
   background: rgba(255, 167, 38, 0.14);
 }
 
-.pill--accent em {
-  font-style: normal;
-  color: var(--text-muted);
-  font-size: 0.85em;
+/* Tooltip: shown on hover/keyboard-focus (desktop) or tap (mobile,
+   via the .tooltip-active class toggled in script.js). Content comes
+   from the data-tooltip attribute so there's no duplicate markup. */
+.pill::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: 240px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-warm);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 5;
 }
 
-.skills__history {
-  list-style: disc;
-  margin: 0;
-  padding-left: 1.2rem;
-  display: grid;
-  gap: 0.7rem;
+.pill:hover::after,
+.pill:focus-visible::after,
+.pill.tooltip-active::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
-.skills__history li {
-  font-size: 1rem;
+@media (max-width: 480px) {
+  .pill::after {
+    max-width: 70vw;
+  }
 }
 
 /* ---------------------------------------------------
@@ -483,6 +452,29 @@ main {
   color: var(--text-muted);
 }
 
+.footer__links {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.footer__links a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer__links a:hover {
+  color: var(--accent);
+}
+
+.footer__divider {
+  color: var(--text-muted);
+}
+
 /* ---------------------------------------------------
    Small screens
    --------------------------------------------------- */
@@ -502,5 +494,21 @@ main {
   }
   .about, .skills, .projects {
     padding: 4rem 0;
+  }
+}
+
+/* ---------------------------------------------------
+   Desktop-only: put the wide side margins to work.
+   Everything here is gated behind min-width: 1024px,
+   so phones and tablets are completely unaffected —
+   they never had empty margins to begin with.
+   --------------------------------------------------- */
+@media (min-width: 1024px) {
+  /* Push the ghost numbers out to the real page edge instead of
+     hugging the text column. The calc mirrors the column's own
+     offset from the viewport edge, minus a bit of breathing room. */
+  .ghost-number {
+    right: calc(-1 * (((100vw - var(--measure)) / 2) + 24px) + 3rem);
+    font-size: clamp(4rem, 9vw, 7.5rem);
   }
 }

@@ -102,3 +102,100 @@ function initScrollReveal() {
 }
 
 initScrollReveal();
+
+/**
+ * TERMINAL TYPEWRITER
+ * --------------------
+ * Types each line's text one character at a time, in sequence,
+ * directly into real text content (not a CSS width trick) — so it
+ * wraps naturally on narrow screens instead of clipping, and it
+ * starts on a real trigger (page load) instead of racing the
+ * hero's own fade-in animation.
+ */
+function typeSequence(steps, onDone) {
+  let stepIndex = 0;
+
+  function typeStep() {
+    if (stepIndex >= steps.length) {
+      if (onDone) onDone();
+      return;
+    }
+    const { el, text, speed } = steps[stepIndex];
+    let charIndex = 0;
+
+    const interval = setInterval(() => {
+      charIndex++;
+      el.textContent = text.slice(0, charIndex);
+      if (charIndex >= text.length) {
+        clearInterval(interval);
+        stepIndex++;
+        setTimeout(typeStep, 450); // brief pause before the next line starts
+      }
+    }, speed);
+  }
+
+  typeStep();
+}
+
+function initTerminalTypewriter() {
+  const cmd1 = document.getElementById("type-cmd1");
+  const out1 = document.getElementById("type-out1");
+  const cmd2 = document.getElementById("type-cmd2");
+  const out2Text = document.getElementById("type-out2-text");
+  const cursor = document.getElementById("type-cursor");
+  if (!cmd1 || !out1 || !cmd2 || !out2Text || !cursor) return;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prefersReducedMotion) {
+    cmd1.textContent = "whoami";
+    out1.textContent = "Yemi Showunmi";
+    cmd2.textContent = "status --current";
+    out2Text.textContent = "Software developer, Linux systems admin, full-time tinkerer";
+    cursor.hidden = false;
+    return;
+  }
+
+  typeSequence(
+    [
+      { el: cmd1, text: "whoami", speed: 130 },
+      { el: out1, text: "Yemi Showunmi", speed: 85 },
+      { el: cmd2, text: "status --current", speed: 105 },
+      { el: out2Text, text: "Software developer, Linux systems admin, full-time tinkerer", speed: 65 },
+    ],
+    () => {
+      cursor.hidden = false;
+    }
+  );
+}
+
+initTerminalTypewriter();
+
+/**
+ * PILL TOOLTIPS (mobile tap support)
+ * ------------------------------------
+ * Hover and keyboard-focus already show tooltips via pure CSS
+ * (:hover / :focus-visible on .pill in style.css) — no JS needed
+ * for desktop. Touchscreens have no hover state though, so tapping
+ * a pill here toggles a `.tooltip-active` class instead, and tapping
+ * anywhere else closes whichever one is open.
+ */
+function initPillTooltips() {
+  const pills = document.querySelectorAll(".pill[data-tooltip]");
+  if (!pills.length) return;
+
+  pills.forEach((pill) => {
+    pill.addEventListener("click", (event) => {
+      const wasActive = pill.classList.contains("tooltip-active");
+      pills.forEach((p) => p.classList.remove("tooltip-active"));
+      if (!wasActive) pill.classList.add("tooltip-active");
+      event.stopPropagation();
+    });
+  });
+
+  document.addEventListener("click", () => {
+    pills.forEach((p) => p.classList.remove("tooltip-active"));
+  });
+}
+
+initPillTooltips();
