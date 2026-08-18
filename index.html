@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yemi Showunmi</title>
+  <meta name="description" content="Yemi Showunmi — aspiring Linux sysadmin, full-time tinkerer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main>
+    <!-- HERO: name is now the dominant visual statement. The terminal is a
+         supporting detail underneath it, not the whole show. -->
+    <section class="hero reveal">
+      <p class="status-pill"><span class="status-dot"></span> Open to opportunities</p>
+      <h1 class="hero__name">Yemi<br>Showunmi</h1>
+      <p class="hero__tagline">Aspiring Linux sysadmin, full-time tinkerer.</p>
+
+      <div class="terminal" role="img" aria-label="Terminal showing: whoami returns Yemi Showunmi, status returns Aspiring Linux sysadmin, full-time tinkerer">
+        <div class="terminal__bar">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+          <span class="terminal__title">yemi@portfolio:~</span>
+        </div>
+        <div class="terminal__body">
+          <p class="line line--cmd1"><span class="prompt">$</span> whoami</p>
+          <p class="line line--out1">Yemi Showunmi</p>
+          <p class="line line--cmd2"><span class="prompt">$</span> status --current</p>
+          <p class="line line--out2">Aspiring Linux sysadmin, full-time tinkerer<span class="cursor">_</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about reveal">
+      <span class="ghost-number">01</span>
+      <h2 class="section-heading">About</h2>
+      <p class="about__text">CLI-first developer. Building <span class="accent-word">beaconAmber</span> and heading toward a career in Linux systems administration.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills reveal">
+      <span class="ghost-number">02</span>
+      <div class="skills__block">
+        <h2 class="section-heading">Skills</h2>
+        <div class="skills__group">
+          <span class="skills__label">Distros</span>
+          <div class="pill-row">
+            <span class="pill pill--accent">Kali Linux <em>&middot; daily driver, 3 yrs</em></span>
+            <span class="pill">Linux Mint</span>
+          </div>
+        </div>
+        <div class="skills__group">
+          <span class="skills__label">Tools</span>
+          <div class="pill-row">
+            <span class="pill">SSH</span>
+            <span class="pill">tmux</span>
+            <span class="pill">Git</span>
+            <span class="pill">Docker</span>
+            <span class="pill">pip</span>
+          </div>
+        </div>
+        <div class="skills__group">
+          <span class="skills__label">Languages</span>
+          <div class="pill-row">
+            <span class="pill">Python</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills__block">
+        <h3 class="section-subheading">Highlights</h3>
+        <ul class="skills__history">
+          <li>Set up, maintain, and monitor a Linux server for a friend's live app</li>
+          <li>Helped a Windows-only friend get set up and comfortable on Linux Mint</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS: hidden until the `projects` array in script.js has entries. -->
+    <section id="projects" class="projects reveal" hidden>
+      <span class="ghost-number">03</span>
+    </section>
+
+  </main>
+
+  <footer class="footer reveal">
+    <p>&copy; 2026 Yemi Showunmi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
