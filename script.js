@@ -192,6 +192,9 @@ function initPillTooltips() {
   let currentPill = null;
 
   function showTooltip(pill) {
+    if (currentPill && currentPill !== pill) {
+      currentPill.classList.remove("pill--tooltip-source");
+    }
     currentPill = pill;
     tooltip.textContent = pill.dataset.tooltip;
     tooltip.classList.add("is-visible");
