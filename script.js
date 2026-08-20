@@ -250,6 +250,10 @@ function initPillTooltips() {
       });
     });
     document.addEventListener("click", hideTooltip);
+    // The tooltip is positioned once, at tap time, relative to the pill.
+    // It doesn't track the pill as the page scrolls, so it would end up
+    // floating detached from it — dismiss it instead of letting that happen.
+    window.addEventListener("scroll", hideTooltip, { passive: true });
   }
 }
 
