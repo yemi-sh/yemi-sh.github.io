@@ -29,10 +29,17 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
+  /* Guards against invisible absolutely-positioned elements (like the
+     skill-pill tooltips, which are laid out even at opacity:0) from
+     ever making the page wider than the actual screen. Nothing on
+     this page intentionally needs horizontal scroll, so this is a
+     safe, permanent guard rather than a one-off patch. */
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background:
     radial-gradient(ellipse 950px 550px at 15% -10%, rgba(255, 167, 38, 0.22), transparent 60%),
     radial-gradient(ellipse 850px 650px at 105% 25%, rgba(45, 217, 196, 0.16), transparent 55%),
@@ -302,15 +309,22 @@ main {
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.5rem 1.05rem;
-  cursor: default;
+  cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pill:hover {
-  border-color: var(--accent);
-  background: rgba(255, 167, 38, 0.12);
-  box-shadow: 0 8px 24px -8px rgba(255, 167, 38, 0.35);
-  transform: translateY(-2px);
+/* Hover feedback only for devices with a real pointer (mouse/trackpad).
+   Touchscreens skip this: if a :hover rule applies unconditionally,
+   many mobile browsers treat the FIRST tap as "simulate hover" and
+   only fire the actual click on a SECOND tap — this media query keeps
+   touch devices on a clean single-tap-to-click path. */
+@media (hover: hover) {
+  .pill:hover {
+    border-color: var(--accent);
+    background: rgba(255, 167, 38, 0.12);
+    box-shadow: 0 8px 24px -8px rgba(255, 167, 38, 0.35);
+    transform: translateY(-2px);
+  }
 }
 
 .pill--accent {
@@ -318,17 +332,22 @@ main {
   background: rgba(255, 167, 38, 0.14);
 }
 
-/* Tooltip: shown on hover/keyboard-focus (desktop) or tap (mobile,
-   via the .tooltip-active class toggled in script.js). Content comes
-   from the data-tooltip attribute so there's no duplicate markup. */
-.pill::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  width: max-content;
-  max-width: 240px;
+/* Highlights the pill whose tooltip is currently showing (mainly for
+   tap-to-show on touchscreens, where :hover never applies). */
+.pill.pill--tooltip-source {
+  border-color: var(--accent);
+  background: rgba(255, 167, 38, 0.12);
+}
+
+/* Shared tooltip: a single real element (see script.js), repositioned
+   and refilled with each pill's data-tooltip text on hover/focus/tap.
+   Using one real element instead of a hidden pseudo-element per pill
+   is what makes it possible to clamp its position to the actual
+   screen edges — a pseudo-element has no measurable position JS can
+   read, so it can't be kept from running off-screen near the edges. */
+.shared-tooltip {
+  position: fixed;
+  max-width: min(240px, calc(100vw - 24px));
   background: var(--bg-elevated);
   border: 1px solid var(--border-warm);
   color: var(--text);
@@ -342,21 +361,14 @@ main {
   box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.65);
   opacity: 0;
   pointer-events: none;
+  transform: translateY(4px);
   transition: opacity 0.18s ease, transform 0.18s ease;
-  z-index: 5;
+  z-index: 50;
 }
 
-.pill:hover::after,
-.pill:focus-visible::after,
-.pill.tooltip-active::after {
+.shared-tooltip.is-visible {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-@media (max-width: 480px) {
-  .pill::after {
-    max-width: 70vw;
-  }
+  transform: translateY(0);
 }
 
 /* ---------------------------------------------------

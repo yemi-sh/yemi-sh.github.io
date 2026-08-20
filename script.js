@@ -172,30 +172,82 @@ function initTerminalTypewriter() {
 initTerminalTypewriter();
 
 /**
- * PILL TOOLTIPS (mobile tap support)
- * ------------------------------------
- * Hover and keyboard-focus already show tooltips via pure CSS
- * (:hover / :focus-visible on .pill in style.css) — no JS needed
- * for desktop. Touchscreens have no hover state though, so tapping
- * a pill here toggles a `.tooltip-active` class instead, and tapping
- * anywhere else closes whichever one is open.
+ * PILL TOOLTIPS
+ * -------------
+ * One shared, real DOM element (not a CSS pseudo-element) is reused
+ * for every pill's tooltip. Being a real element means we can measure
+ * it and the pill's position with getBoundingClientRect, then clamp
+ * its horizontal position so it never runs off the left or right edge
+ * of the screen — something a pure-CSS centered tooltip can't do,
+ * since CSS has no way to know where the viewport edge is relative
+ * to a specific element.
  */
 function initPillTooltips() {
+  const tooltip = document.getElementById("shared-tooltip");
   const pills = document.querySelectorAll(".pill[data-tooltip]");
-  if (!pills.length) return;
+  if (!tooltip || !pills.length) return;
 
-  pills.forEach((pill) => {
-    pill.addEventListener("click", (event) => {
-      const wasActive = pill.classList.contains("tooltip-active");
-      pills.forEach((p) => p.classList.remove("tooltip-active"));
-      if (!wasActive) pill.classList.add("tooltip-active");
-      event.stopPropagation();
+  const EDGE_MARGIN = 12; // minimum gap to keep between the tooltip and the screen edge
+  const GAP_ABOVE_PILL = 10;
+  let currentPill = null;
+
+  function showTooltip(pill) {
+    currentPill = pill;
+    tooltip.textContent = pill.dataset.tooltip;
+    tooltip.classList.add("is-visible");
+    pill.classList.add("pill--tooltip-source");
+
+    // Measure after the text is set (size depends on content), then
+    // clamp the horizontal position to stay fully on-screen.
+    const pillRect = pill.getBoundingClientRect();
+    const tooltipWidth = tooltip.offsetWidth;
+    const tooltipHeight = tooltip.offsetHeight;
+
+    let left = pillRect.left + pillRect.width / 2 - tooltipWidth / 2;
+    const maxLeft = window.innerWidth - tooltipWidth - EDGE_MARGIN;
+    left = Math.max(EDGE_MARGIN, Math.min(left, maxLeft));
+
+    const top = pillRect.top - tooltipHeight - GAP_ABOVE_PILL;
+
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  }
+
+  function hideTooltip() {
+    tooltip.classList.remove("is-visible");
+    if (currentPill) {
+      currentPill.classList.remove("pill--tooltip-source");
+      currentPill = null;
+    }
+  }
+
+  // Devices with a real hovering pointer (mouse/trackpad) get hover +
+  // keyboard-focus behavior. Touch devices get a SEPARATE, tap-only
+  // path with no hover listeners at all — mixing the two on the same
+  // element is what caused a single tap to fire a synthetic
+  // mouseenter-then-mouseleave and undo itself before the tap finished.
+  const supportsRealHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (supportsRealHover) {
+    pills.forEach((pill) => {
+      pill.addEventListener("mouseenter", () => showTooltip(pill));
+      pill.addEventListener("mouseleave", hideTooltip);
+      pill.addEventListener("focus", () => showTooltip(pill));
+      pill.addEventListener("blur", hideTooltip);
     });
-  });
-
-  document.addEventListener("click", () => {
-    pills.forEach((p) => p.classList.remove("tooltip-active"));
-  });
+  } else {
+    pills.forEach((pill) => {
+      pill.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (currentPill === pill) {
+          hideTooltip();
+        } else {
+          showTooltip(pill);
+        }
+      });
+    });
+    document.addEventListener("click", hideTooltip);
+  }
 }
 
 initPillTooltips();
