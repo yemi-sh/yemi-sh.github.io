@@ -32,6 +32,12 @@ const projects = [
     tech: "Python",
     url: "https://github.com/yemi-sh/Mailsh",
   },
+  {
+    title: "claudeaibridge",
+    description: "Gives free-plan claude.ai users a Claude-Code-like coding agent on their own machine — file and shell access via a local MCP server, gated behind real OAuth consent.",
+    tech: "Python · MCP · OAuth 2.1",
+    url: "https://github.com/yemi-sh/claudeaibridge",
+  },
 ];
 
 function renderProjects() {
