@@ -435,6 +435,7 @@ main {
 .project-card__desc {
   margin: 0 0 0.8rem;
   color: var(--text);
+  font-size: 0.8rem;
 }
 
 .project-card__tech {
